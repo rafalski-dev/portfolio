@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mocowanie do obróbki wieloseryjnej części „End Cap” — Jakub Rafalski</title>
+  <meta name="description" content="Mocowanie CNC do produkcji wieloseryjnej: od zatwierdzonego prototypu do wdrożenia, kilka detali na zamocowanie, mniej braków.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-text">rafalski.dev</span></a>
+    <nav aria-label="Główna nawigacja">
+      <ul>
+        <li><a href="index.html#o-mnie">O mnie</a></li>
+        <li><a href="powertrak.html">PowerTrak</a></li>
+        <li><a href="jigi.html" aria-current="page">Mocowanie CNC</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+        <li><a class="lang" href="en/fixtures.html" hreflang="en" lang="en">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="breadcrumb"><a href="index.html">← Strona główna</a> / Projekty / Mocowanie CNC</p>
+
+  <div class="project-hero hero-in">
+    <span class="tag">Produkcja · CNC</span>
+    <h1>Mocowanie do obróbki wieloseryjnej części „End Cap”</h1>
+  </div>
+
+  <div class="figure"><img src="img/jig-main.jpg" alt="Gotowe mocowanie z detalami na stole frezarki CNC"></div>
+  <figcaption>Fig. 1 — Gotowe mocowanie na płycie systemu punktu zerowego: 12 detali w jednym cyklu</figcaption>
+
+  <section data-reveal>
+    <p class="section-label">Problem</p>
+    <h2>Istota problemu</h2>
+    <div class="grid-2">
+      <div>
+        <p>Detal End Cap jest wykonywany w <strong>czterech operacjach</strong>. W operacjach 1 i 2 obrabiany jest z surowego bloku aluminium i przygotowywany do operacji 3 i 4, których dotyczył ten projekt.</p>
+        <p>Operacje 3 i 4 realizowano w <strong>imadle, po jednej sztuce na zamocowanie</strong>. Każdy cykl wymagał zatrzymania maszyny i ręcznej wymiany detalu, a poprawność jego ustalenia względem bazy zależała od doświadczenia operatora. Detal niedosunięty do bazy lub założony w złej pozycji skutkował błędami obróbki.</p>
+        <p>Przy partii <strong>600 sztuk</strong> do złomowania trafiało <strong>50–60 detali</strong>, czyli około 8–10%, co przekładało się na straty rzędu <strong>1500 funtów na partię</strong>.</p>
+        <p><strong>Założenia dla nowego mocowania:</strong></p>
+        <ul class="plain"><li>jednoznaczne ustalenie detalu: tylko jedna możliwa pozycja,</li><li>wiele detali obrabianych w jednym cyklu,</li><li>załadunek poza maszyną, bez przestojów na wymianę detali.</li></ul>
+      </div>
+      <div class="spec" data-reveal style="--d:.12s">
+        <div class="spec-head"><span>Karta projektu</span><span>REV. C</span></div>
+        <div class="row"><div class="k">Firma</div><div class="v">Keencut, Wielka Brytania</div></div><div class="row"><div class="k">Rola</div><div class="v">Projekt, CAM, wykonanie, wdrożenie</div></div><div class="row"><div class="k">Detal</div><div class="v">End Cap, operacje 3 i 4</div></div><div class="row"><div class="k">Materiał</div><div class="v">Aluminium 6082, płyta 1" (25,4 mm)</div></div><div class="row"><div class="k">Mocowanie</div><div class="v">System punktu zerowego GARANT ZeroClamp (Hoffmann Group)</div></div><div class="row"><div class="k">Software</div><div class="v">Alibre Design, Autodesk Fusion (CAM)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal>
+    <p class="section-label">Realizacja</p>
+    <h2>Od modelu detalu do gotowego mocowania</h2>
+    <p class="rep-intro">Projekt prowadziłem samodzielnie, od modelu 3D, przez programy CAM i obróbkę podzespołów, po wdrożenie na produkcji.</p>
+    <ol class="report fx">
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">01</span><h3>Detal i jego zastosowanie</h3></div>
+        <div class="rep-body"><div class="fig-pair"><figure class="rep-fig"><div class="figure"><img src="img/fx-machine.jpg" alt="Keencut Evolution E3 (zdjęcie producenta), End Cap po lewej, z dźwignią" style="object-position:left center"></div><figcaption>Fig. 2 — Keencut Evolution E3 (zdjęcie producenta), End Cap po lewej, z dźwignią</figcaption></figure><figure class="rep-fig"><div class="figure"><img src="img/fx-endcap.jpg" alt="Model 3D detalu w Alibre Design"></div><figcaption>Fig. 3 — Model 3D detalu w Alibre Design</figcaption></figure></div><p>End Cap to aluminiowa część zamykająca koniec belki trymera <strong>Keencut Evolution E3</strong>, poziomej maszyny do ręcznego cięcia. Na podstawie modelu 3D detalu wyznaczyłem bazy i powierzchnie ustalające, którymi detal opiera się w mocowaniu.</p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">02</span><h3>Koncepcja i model mocowania</h3></div>
+        <div class="rep-body"><div class="rep-split"><figure class="rep-fig"><div class="figure"><img src="img/fx-jig.jpg" alt="Model złożenia mocowania na stole maszyny"></div><figcaption>Fig. 4 — Model złożenia mocowania na stole maszyny</figcaption></figure><div class="rep-text"><p>Mocowanie składa się z płyty bazowej z <strong>sześcioma gniazdami</strong>: trzy pod operację 3 i trzy pod operację 4, po dwa detale w każdym, czyli <strong>12 detali w jednym cyklu</strong>. Kołki ustalające oraz kształt gniazda ustalają detal jednoznacznie, więc nie da się go założyć w niewłaściwej pozycji.</p></div></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">03</span><h3>Programy CAM i symulacja</h3></div>
+        <div class="rep-body"><div class="fig-pair"><figure class="rep-fig"><div class="figure"><img src="img/fx-cam-setup.jpg" alt="Ustawienie obróbki w Fusion z zaznaczonym detalem"></div><figcaption>Fig. 5 — Ustawienie obróbki w Fusion z zaznaczonym detalem</figcaption></figure><figure class="rep-fig"><div class="figure"><img src="img/fx-cam.jpg" alt="Ścieżki narzędzia w symulacji Fusion CAM"></div><figcaption>Fig. 6 — Ścieżki narzędzia w symulacji Fusion CAM</figcaption></figure></div><p>Ścieżki narzędzi dla operacji 3 i 4 przygotowałem w Autodesk Fusion dla wszystkich detali na płycie, tak aby <strong>jeden program obrabiał całą płytę</strong>. Przed obróbką zweryfikowałem je w symulacji: wejścia narzędzia, kolizje z mocowaniem i dojścia do otworów.</p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">04</span><h3>Dokumentacja i wykonanie podzespołów</h3></div>
+        <div class="rep-body"><p>Przygotowałem rysunki wykonawcze wszystkich podzespołów mocowania oraz instrukcję ustawienia dla operatorów. Podzespoły wykonano z płyty aluminiowej <strong>6082 o grubości 1" (25,4 mm)</strong>. Obróbkę zaprogramowałem i wykonałem samodzielnie na maszynach CNC.</p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">05</span><h3>Sprawdzian do kontroli otworów</h3></div>
+        <div class="rep-body"><div class="rep-split"><figure class="rep-fig"><div class="figure"><img src="img/fx-gauge.jpg" alt="Sprawdzian z kołkami do kontroli położenia otworów"></div><figcaption>Fig. 7 — Sprawdzian z kołkami do kontroli położenia otworów</figcaption></figure><div class="rep-text"><p>Do kontroli jakości zaprojektowałem <strong>sprawdzian kołkowy</strong>. Kołki wchodzą w otwory detalu i od razu pokazują, czy ich położenie mieści się w tolerancji, bez pomiaru każdej sztuki.</p></div></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">06</span><h3>Wdrożenie: system punktu zerowego</h3></div>
+        <div class="rep-body"><p>Mocowanie osadziłem na płycie systemu punktu zerowego <strong>GARANT ZeroClamp</strong> (Hoffmann Group). Kołki mocujące pod płytą są blokowane sprężynami, a zwalniane sprężonym powietrzem. Dzięki temu płyta za każdym razem trafia w tę samą pozycję, bez ponownego bazowania. <strong>Dwa jednakowe komplety płyt</strong> pozwalają ładować jeden poza maszyną, podczas gdy drugi jest obrabiany.</p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">07</span><h3>Wnioski</h3></div>
+        <div class="rep-body"><ul class="conclusions"><li><strong>Mniej braków</strong>Konstrukcja gniazd uniemożliwia założenie detalu w niewłaściwej pozycji, więc powtarzalność obróbki nie zależy od doświadczenia operatora. Przy kolejnym zleceniu do złomowania trafiło <strong>około 10 detali zamiast 50–60</strong>, głównie przy obróbce pierwszych sztuk, czyli ustawianiu procesu. Szacunkowo daje to około 1200 funtów oszczędności na partii.</li><li><strong>Wyższa wydajność</strong>12 detali w jednym cyklu zamiast jednego, a kolejny komplet ładowany jest poza maszyną. Maszyna pracuje bez przestojów na wymianę detali, co skraca całkowity czas obróbki partii.</li><li><strong>Krótszy czas przezbrojenia</strong>System punktu zerowego zapewnia powtarzalne pozycjonowanie płyty, więc jej wymiana nie wymaga ponownego bazowania.</li><li><strong>Szybka kontrola jakości</strong>Sprawdzian kołkowy pozwala sprawdzić położenie otworów w kilka sekund, bez pomiaru każdej sztuki.</li></ul><div class="stat-row" data-stagger><div class="stat" data-reveal><div class="n">12</div><div class="l">detali w jednym cyklu zamiast 1</div></div><div class="stat" data-reveal><div class="n">≈ 10</div><div class="l">detali złomu na partię zamiast 50–60</div></div><div class="stat" data-reveal><div class="n">2</div><div class="l">komplety płyt: jeden w obróbce, drugi w załadunku</div></div></div></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="pager"><a class="btn" href="powertrak.html">← Poprzedni: PowerTrak</a><a class="btn" href="index.html#kontakt">Kontakt <span class="arrow">→</span></a></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Jakub Rafalski</span>
+    <span>REV. B · engineering.rafalski.dev</span>
+  </div>
+</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>

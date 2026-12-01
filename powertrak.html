@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PowerTrak — Jakub Rafalski</title>
+  <meta name="description" content="Keencut PowerTrak: projekt wspornika korpusu i jego weryfikacja analizą MES w Autodesk Fusion.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-text">rafalski.dev</span></a>
+    <nav aria-label="Główna nawigacja">
+      <ul>
+        <li><a href="index.html#o-mnie">O mnie</a></li>
+        <li><a href="powertrak.html" aria-current="page">PowerTrak</a></li>
+        <li><a href="jigi.html">Mocowanie CNC</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+        <li><a class="lang" href="en/powertrak.html" hreflang="en" lang="en">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="breadcrumb"><a href="index.html">← Strona główna</a> / Projekty / PowerTrak</p>
+
+  <div class="project-hero hero-in">
+    <span class="tag">Keencut · rozwój maszyny</span>
+    <h1>PowerTrak: maszyna do cięcia płyt i paneli</h1>
+  </div>
+
+  <div class="figure">
+    <img src="img/powertrak-main.jpg" alt="Keencut PowerTrak 160">
+  </div>
+  <figcaption>Fig. 1 — Keencut PowerTrak 160 (zdjęcie producenta)</figcaption>
+
+  <section data-reveal>
+    <p class="section-label">Kontekst</p>
+    <h2>O produkcie</h2>
+    <div class="grid-2">
+      <div>
+        <p>
+          <strong>PowerTrak</strong> to pozioma maszyna do cięcia płyt PVC oraz kompozytowych paneli ACM
+          jednym, czystym cięciem.
+        </p>
+        <p>
+          Przecięcie panelu ACM wymaga siły rzędu <strong>45 kg</strong>, co przy ręcznej obsłudze przez całą
+          zmianę stanowi zbyt duże obciążenie dla operatora. Z tego względu maszyna została wyposażona
+          w <strong>siłownik pneumatyczny</strong> zasilany sprężonym powietrzem ze sprężarki, który wykonuje
+          cięcie zamiast operatora.
+        </p>
+      </div>
+      <div class="spec" data-reveal style="--d:.12s">
+        <div class="spec-head"><span>Karta projektu</span><span>REV. B</span></div>
+        <div class="row"><div class="k">Firma</div><div class="v">Keencut, Wielka Brytania</div></div>
+        <div class="row"><div class="k">Rola</div><div class="v">Design Engineer</div></div>
+        <div class="row"><div class="k">Zespół</div><div class="v">5 osób</div></div>
+        <div class="row"><div class="k">Software</div><div class="v">Alibre Design, Autodesk Inventor, Autodesk Fusion, PrusaSlicer</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal>
+    <p class="section-label">Mój zakres</p>
+    <h2>Zakres obowiązków w projekcie</h2>
+    <ul class="scope">
+      <li><strong>Analiza potrzeb</strong>Spotkania z zarządem i działem sprzedaży, zebranie uwag od klientów i określenie wymagań dla maszyny.</li>
+      <li><strong>Koncepcja i model 3D</strong>Projekt elementów w CAD, dobór rozwiązań i technologii wykonania.</li>
+      <li><strong>Prototypy</strong>Wydruki 3D (Bambu Lab) do szybkiej weryfikacji koncepcji i akceptacji rozwiązań.</li>
+      <li><strong>Przygotowanie produkcji</strong>Programy CAM w Autodesk Fusion i obróbka części na CNC (Fanuc) w produkcji jednostkowej.</li>
+      <li><strong>Testy i poprawki</strong>Udział w testach maszyny i wprowadzanie zmian konstrukcyjnych.</li>
+    </ul>
+    <p class="scope-note">Poniżej szczegółowo opisuję jeden z elementów, który zaprojektowałem w tym projekcie: <strong>wspornik łączący korpus maszyny ze stojakiem</strong>, wraz z analizą MES, która posłużyła do doboru jego grubości.</p>
+  </section>
+
+  <section data-reveal>
+    <p class="section-label">Problem</p>
+    <h2>Istota problemu</h2>
+    <div class="figure"><img src="img/pt-bracket.jpg" alt="PowerTrak z zaznaczonym wspornikiem korpusu"></div>
+    <figcaption>Fig. 2 — Wspornik łączący korpus maszyny ze stojakiem: element, nad którym pracowałem</figcaption>
+    <p>
+      PowerTrak składa się z dwóch głównych części: <strong>stojaka na kółkach</strong>, dzięki któremu
+      maszynę można przemieszczać po hali, oraz <strong>korpusu maszyny</strong>, czyli całej górnej części
+      z belką tnącą, ważącej około <strong>60 kg</strong>.
+    </p>
+    <p>
+      Istotą problemu było <strong>połączenie tych dwóch części</strong>. Cały korpus opiera się tylko
+      na dwóch nogach stojaka, więc potrzebny był wspornik, który pewnie przeniesie jego ciężar,
+      a jednocześnie pozwoli na wygodny montaż. Ponieważ wspornik miał być produkowany w większej liczbie sztuk, zadaniem było zrobić go <strong>jak najcieńszym</strong>, żeby ograniczyć koszt materiału i obróbki. Zaprojektowałem go w Fusion z płyty aluminiowej
+      <strong>8 mm</strong>, a dobór grubości zweryfikowałem analizą MES, opisaną poniżej.
+    </p>
+  </section>
+
+  <section data-reveal>
+    <p class="section-label">Raport z analizy MES</p>
+    <h2>Wspornik korpusu: wytrzymałość i sztywność</h2>
+    <p class="rep-intro">Analiza statyczna MES w Autodesk Fusion. Cel: znaleźć <strong>najcieńszą płytę</strong>, która bezpiecznie przenosi ciężar korpusu i jest wystarczająco sztywna przy pchnięciu maszyny z boku, bo każdy milimetr grubości to koszt materiału i obróbki w produkcji seryjnej.</p>
+    <ol class="report">
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">01</span><h3>Dane wejściowe</h3></div>
+        <div class="rep-body"><div class="rep-split"><div class="rep-text"><p>Model 3D wspornika z Fusion, analiza <strong>Static Stress</strong> (liniowo-sprężysta). Materiał: aluminium 6082-T6. W obliczeniach użyto Aluminum 6061 z biblioteki Fusion, który ma bardzo zbliżone właściwości. Dla porównania przeliczono też wariant <strong>6 mm</strong>.</p><p><strong>Założenie:</strong> analiza liniowo-sprężysta, zgodna z prawem Hooke’a (σ = E·ε), bez uplastycznienia. Założenie jest spełnione, jeśli maksymalne naprężenia pozostają poniżej granicy plastyczności Re. Wyniki to potwierdzają: maks. 38 MPa wobec ≈ 250 MPa.</p></div><div class="spec"><div class="spec-head"><span>Dane wejściowe</span><span>MES</span></div><div class="row"><div class="k">Software</div><div class="v">Autodesk Fusion, Static Stress</div></div><div class="row"><div class="k">Grubość</div><div class="v">8 mm (porównanie: 6 mm)</div></div><div class="row"><div class="k">E</div><div class="v">≈ 69 GPa</div></div><div class="row"><div class="k">Re</div><div class="v">≈ 250–275 MPa</div></div><div class="row"><div class="k">Kryterium</div><div class="v">naprężenia zastępcze</div></div><div class="row"><div class="k">Zakres</div><div class="v">liniowo-sprężysty (σ &lt; Re)</div></div></div></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">02</span><h3>Model i warunki brzegowe</h3></div>
+        <div class="rep-body"><div class="rep-split"><figure class="rep-fig"><div class="figure"><img src="img/fea-model.jpg" alt="Model 3D wspornika, płyta 8 mm"></div><figcaption>Fig. 3 — Model 3D wspornika, płyta 8 mm</figcaption></figure><ul class="plain"><li><strong>Utwierdzenie:</strong> 2 duże otwory, którymi wspornik jest przykręcony do nogi stojaka.</li><li><strong>Obciążenie:</strong> 4 otwory śrub: 2 w ramionach U (profil maszyny) i 2 w środku (płyta pod maszyną).</li></ul></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">03</span><h3>Przypadki obciążenia</h3></div>
+        <div class="rep-body"><div class="tbl"><div class="tr th"><div>Obciążenie</div><div>Na wspornik</div></div><div class="tr"><div>Ciężar korpusu 60 kg / 2 wsporniki</div><div>≈ 300 N</div></div><div class="tr"><div>× 2 na dynamikę (jazda na kółkach, progi)</div><div>≈ 600 N</div></div><div class="tr"><div>+ człowiek oparty o jedną stronę (60 kg)</div><div>≈ 600 N</div></div><div class="tr strong"><div><b>Siła w dół</b>: razem, w płaszczyźnie płyty</div><div>1200 N</div></div><div class="tr strong"><div><b>Pchnięcie z boku</b> (≈ 30 kg), prostopadle do płyty</div><div>300 N</div></div></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">04</span><h3>Wyniki: siła 1200 N skierowana w dół, płyta 8 mm</h3></div>
+        <div class="rep-body"><div class="fig-pair"><figure class="rep-fig"><div class="figure"><img src="img/fea-lc1-stress.jpg" alt="Naprężenia zastępcze: maks. 3,33 MPa"></div><figcaption>Fig. 4 — Naprężenia zastępcze: maks. 3,33 MPa</figcaption></figure><figure class="rep-fig"><div class="figure"><img src="img/fea-lc1-disp.jpg" alt="Przemieszczenie: maks. 0,0057 mm"></div><figcaption>Fig. 5 — Przemieszczenie: maks. 0,0057 mm</figcaption></figure></div><p>Największe naprężenia występują przy otworach mocowania do nogi, gdzie zbiera się całe obciążenie, oraz na krawędziach ramion U. Wspornik jest podparty tylko w osi środkowej, więc boki płyty lekko opadają, a największe przemieszczenie jest na końcach ramion. <strong>Współczynnik bezpieczeństwa: 82,6</strong>.</p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">05</span><h3>Wyniki: pchnięcie z boku 300 N, płyta 8 mm</h3></div>
+        <div class="rep-body"><div class="fig-pair"><figure class="rep-fig"><div class="figure"><img src="img/fea-lc2-stress-8.jpg" alt="Naprężenia zastępcze: maks. 21,1 MPa (lokalny szczyt przy utwierdzeniu)"></div><figcaption>Fig. 6 — Naprężenia zastępcze: maks. 21,1 MPa (lokalny szczyt przy utwierdzeniu)</figcaption></figure><figure class="rep-fig"><div class="figure"><img src="img/fea-lc2-disp-8.jpg" alt="Przemieszczenie: maks. 0,49 mm na końcach ramion"></div><figcaption>Fig. 7 — Przemieszczenie: maks. 0,49 mm na końcach ramion</figcaption></figure></div><p>Przy sile 4 razy mniejszej niż siła w dół naprężenia są ponad 6 razy większe. Pchnięcie z boku zgina płytę „na płasko”, a w tym kierunku sztywność zależy od grubości do trzeciej potęgi (t³). Najbardziej obciążone są nasady ramion U, dlatego w narożnikach jest promień R10. <strong>To obciążenie decyduje o grubości.</strong></p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">06</span><h3>Porównanie grubości: 6 mm a 8 mm (pchnięcie z boku)</h3></div>
+        <div class="rep-body"><div class="fig-pair"><figure class="rep-fig"><div class="figure"><img src="img/fea-lc2-stress-6.jpg" alt="6 mm: naprężenia zastępcze maks. 38,0 MPa"></div><figcaption>Fig. 8 — 6 mm: naprężenia zastępcze maks. 38,0 MPa</figcaption></figure><figure class="rep-fig"><div class="figure"><img src="img/fea-lc2-disp-6.jpg" alt="6 mm: przemieszczenie maks. 1,13 mm"></div><figcaption>Fig. 9 — 6 mm: przemieszczenie maks. 1,13 mm</figcaption></figure></div><div class="tbl wide"><div class="tr th"><div>Wynik</div><div>6 mm</div><div>8 mm (wykonany)</div></div><div class="tr"><div>Siła w dół: współczynnik bezpieczeństwa</div><div>68,9</div><div>82,6</div></div><div class="tr"><div>Pchnięcie z boku: maks. naprężenie</div><div>38,0 MPa</div><div>21,1 MPa</div></div><div class="tr"><div>Pchnięcie z boku: współczynnik bezpieczeństwa</div><div>7,2</div><div>13,0</div></div><div class="tr strong"><div>Pchnięcie z boku: ugięcie końców ramion</div><div>1,13 mm</div><div>0,49 mm</div></div><div class="tr"><div>Masa płyty</div><div>≈ 1,05 kg</div><div>≈ 1,40 kg</div></div></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">07</span><h3>Wnioski</h3></div>
+        <div class="rep-body"><ul class="conclusions"><li><strong>Warunek wytrzymałości spełniony</strong>Naprężenia zastępcze, czyli wszystkie naprężenia działające w danym punkcie zsumowane do jednej wartości, wynoszą maksymalnie 3,3 MPa przy sile w dół i 21,1 MPa przy pchnięciu z boku. Granica plastyczności aluminium to około 250 MPa, więc współczynnik bezpieczeństwa wynosi od 13 do 83. Wspornik pracuje w zakresie sprężystym, czyli po zdjęciu obciążenia wraca do pierwotnego kształtu.</li><li><strong>Dobór grubości: 8 mm</strong>Spośród rozważanych grubości 6, 8 i 10 mm wybrano 8 mm. Przy 6 mm ugięcie sprężyste przy pchnięciu z boku było za duże: 1,13 mm, czyli 2,3 razy więcej niż przy 8 mm. Płyta 10 mm byłaby niepotrzebnie gruba: około 25% więcej materiału (1,75 kg zamiast 1,40 kg) i dłuższa obróbka na każdej sztuce, bez żadnej korzyści. 8 mm to najcieńsza płyta, która spełnia wymagania, a więc najtańsza w produkcji seryjnej.</li><li><strong>Założenia po stronie bezpiecznej</strong>W modelu ramiona wspornika nie są połączone profilem maszyny, a całe pchnięcie z boku przejmuje jeden wspornik. W rzeczywistości profil usztywnia ramiona, a obciążenie rozkłada się na dwa wsporniki, więc prawdziwe ugięcia są mniejsze od obliczonych.</li></ul></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="pager"><a class="btn" href="index.html#projekty">← Wszystkie projekty</a><a class="btn primary" href="jigi.html">Następny: Mocowanie CNC <span class="arrow">→</span></a></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Jakub Rafalski</span>
+    <span>REV. B · engineering.rafalski.dev</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

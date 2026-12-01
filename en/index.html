@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jakub Rafalski — Mechanical Design Engineer</title>
+  <meta name="description" content="Mechanical design engineer portfolio: material cutting machines, CNC production fixtures, 3D modelling and technical documentation.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-text">rafalski.dev</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#about" aria-current="page">About</a></li>
+        <li><a href="powertrak.html">PowerTrak</a></li>
+        <li><a href="fixtures.html">CNC Fixtures</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="lang" href="../index.html" hreflang="pl" lang="pl">PL</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-in">
+      <div class="status"><span class="dot"></span>Open to new roles · Bydgoszcz, Poland</div>
+      <h1>From sketch<br>to <span class="grad">finished design.</span></h1>
+      <p class="lead">
+        Mechanical Engineer. I design mechanical components in CAD/CAM
+        and prepare the technical documentation to build them.
+      </p>
+      <div>
+        <a class="btn primary" href="#projects">View projects <span class="arrow">→</span></a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="blueprint" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <!-- center lines -->
+        <path class="draw dim" d="M60 210 H340" stroke-dasharray="6 4"/>
+        <path class="draw dim" d="M140 110 V310"/>
+        <!-- plate outline with chamfers and a concave arc -->
+        <path class="draw" d="M80 130 L190 130 Q215 175 240 130 L310 130 L330 150 L330 270 L310 290 L80 290 L80 150 Z"/>
+        <!-- holes -->
+        <circle class="draw" cx="140" cy="210" r="26"/>
+        <circle class="draw accent" cx="280" cy="235" r="12"/>
+        <circle class="draw" cx="280" cy="185" r="12"/>
+        <!-- slot -->
+        <path class="draw" d="M200 250 H240 A12 12 0 0 1 240 274 H200 A12 12 0 0 1 200 250 Z"/>
+        <!-- dimension: overall width -->
+        <path class="draw dim" d="M80 300 V330 M330 300 V330 M86 322 H324 M86 322 l8 -4 M86 322 l8 4 M324 322 l-8 -4 M324 322 l-8 4"/>
+        <!-- dimension: height -->
+        <path class="draw dim" d="M340 130 H368 M340 290 H368 M360 136 V284 M360 136 l-4 8 M360 136 l4 8 M360 284 l-4 -8 M360 284 l4 -8"/>
+        <!-- leader to hole -->
+        <path class="draw dim" d="M158 192 L196 92 H236"/>
+        <path class="draw dim" d="M215 160 L250 80 H290"/>
+        <text x="190" y="340">A = 250</text>
+        <text x="372" y="214" transform="rotate(90 372 214)">B = 160</text>
+        <text x="200" y="86">Ø14</text>
+        <text x="254" y="74">R19</text>
+      </svg>
+      <span class="label">TOOL BLOCK · CSWA · 81 × 57 × 43 mm</span>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Autodesk Fusion</span><span>Solid Edge</span><span>Alibre Design</span><span>PrusaSlicer</span><span>Manufacturing drawings</span><span>Tolerances &amp; fits</span><span>CNC fixtures</span><span>DFM / DFA</span><span>Laser cutting</span><span>3D printing</span>
+      <span>Autodesk Fusion</span><span>Solid Edge</span><span>Alibre Design</span><span>PrusaSlicer</span><span>Manufacturing drawings</span><span>Tolerances &amp; fits</span><span>CNC fixtures</span><span>DFM / DFA</span><span>Laser cutting</span><span>3D printing</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap grid-2">
+      <div data-reveal>
+        <p class="section-label">About</p>
+        <h2>A designer who thinks about production</h2>
+        <p>
+          I hold an MSc in Production Engineering from <strong>Lublin University of Technology</strong>.
+          For over 4.5 years I worked at <strong>Keencut</strong> in the UK, a manufacturer of
+          professional cutting machines for the sign-making, print and picture-framing industries.
+        </p>
+        <p>
+          I started on the shop floor as a CNC operator and programmer (Fanuc, Fusion 360 CAM, G-code),
+          then worked as a <strong>Toolmaker</strong>, building jigs and fixtures for production.
+          From there I moved into R&amp;D, where I built prototypes of new machines,
+          including the PowerTrak. I designed parts and assemblies in Alibre Design
+          and Fusion 360 and prepared documentation for production.
+        </p>
+        <p>
+          I know production from the operator's side, so from the very first sketch I think about
+          how a part will be <strong>made, measured and assembled</strong>.
+        </p>
+      </div>
+
+      <figure class="portrait" data-reveal style="--d:.12s">
+        <img src="../img/jakub.jpg" alt="Jakub Rafalski" width="880" height="1100" loading="lazy">
+        <figcaption><span>Jakub Rafalski</span><span>Mechanical Engineer · Bydgoszcz</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap cv" data-reveal>
+      <div class="cv-col">
+        <h3 class="cv-title">Experience</h3>
+        <ol class="cv-list">
+          <li><span class="cv-date">10.2025 – 07.2026</span>
+            <div><strong>Design Engineer (R&amp;D)</strong><span class="cv-org">Keencut · Corby, United Kingdom</span></div></li>
+          <li><span class="cv-date">01.2022 – 10.2025</span>
+            <div><strong>CNC Machinist</strong><span class="cv-org">Keencut · Corby, United Kingdom</span></div></li>
+          <li><span class="cv-date">07.2019 – 11.2019</span>
+            <div><strong>Intern, CNC operator-programmer</strong><span class="cv-org">Aliplast · Lublin, Poland</span></div></li>
+        </ol>
+      </div>
+      <div class="cv-col">
+        <h3 class="cv-title">Education</h3>
+        <ol class="cv-list">
+          <li><span class="cv-date">2019 – 2020</span>
+            <div><strong>MSc Eng, Production Engineering</strong><span class="cv-org">Lublin University of Technology · Computer-Aided Manufacturing</span></div></li>
+          <li><span class="cv-date">2015 – 2019</span>
+            <div><strong>BEng, Production Engineering</strong><span class="cv-org">Lublin University of Technology · Faculty of Mechanical Engineering</span></div></li>
+        </ol>
+        <h3 class="cv-title" style="margin-top:28px">Languages</h3>
+        <ol class="cv-list">
+          <li><span class="cv-date">English</span><div><strong>Advanced</strong></div></li>
+          <li><span class="cv-date">Polish</span><div><strong>Native</strong></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="section-label">Tools</p>
+        <h2>What I work with</h2>
+      </div>
+      <div class="grid-3" data-stagger>
+        <div class="panel" data-reveal>
+          <h3>CAD/CAM</h3>
+          <ul class="chips">
+            <li>Autodesk Fusion</li>
+            <li>Solid Edge</li>
+            <li>Alibre Design</li>
+            <li>PrusaSlicer</li>
+          </ul>
+        </div>
+        <div class="panel" data-reveal>
+          <h3>Engineering</h3>
+          <ul class="chips">
+            <li>Parts &amp; assemblies</li>
+            <li>Manufacturing drawings</li>
+            <li>Tolerances &amp; fits</li>
+            <li>Jigs &amp; fixtures</li>
+            <li>FEA (Fusion)</li>
+            <li>DFM / DFA</li>
+          </ul>
+        </div>
+        <div class="panel" data-reveal>
+          <h3>Processes</h3>
+          <ul class="chips">
+            <li>CNC machining</li>
+            <li>Laser cutting</li>
+            <li>3D printing</li>
+            <li>Machine assembly</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="standards">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="section-label">Standards</p>
+        <h2>Standards I work to</h2>
+        <p class="norm-intro">The basis for my manufacturing drawings and the documentation of fixtures and machine parts.</p>
+      </div>
+      <div class="norms norm-card" data-reveal>
+        <div class="norm-sub">
+          <h3 class="cv-title">Technical drawing</h3>
+          <ul class="norm-list">
+            <li><span class="norm-code">ISO 128</span><span class="norm-name">Presentation: lines, views, sections</span></li>
+            <li><span class="norm-code">ISO 129-1</span><span class="norm-name">Dimensioning and tolerancing on drawings</span></li>
+            <li><span class="norm-code">ISO 5457 · ISO 7200</span><span class="norm-name">Sheet sizes and title blocks</span></li>
+            <li><span class="norm-code">ISO 13715</span><span class="norm-name">Edges of undefined shape</span></li>
+            <li><span class="norm-code">ISO 6410</span><span class="norm-name">Representation of screw threads</span></li>
+          </ul>
+        </div>
+        <div class="norm-sub">
+          <h3 class="cv-title">Tolerances & fits (GPS)</h3>
+          <ul class="norm-list">
+            <li><span class="norm-code">ISO 1101</span><span class="norm-name">Geometrical tolerancing: form, orientation, location, run-out</span></li>
+            <li><span class="norm-code">ISO 5459</span><span class="norm-name">Datums and datum systems</span></li>
+            <li><span class="norm-code">ISO 286-1 / -2</span><span class="norm-name">ISO system of limits and fits</span></li>
+            <li><span class="norm-code">ISO 2768-1</span><span class="norm-name">General tolerances for linear and angular sizes</span></li>
+            <li><span class="norm-code">ISO 22081</span><span class="norm-name">General geometrical tolerances (successor to ISO 2768-2)</span></li>
+          </ul>
+        </div>
+        <div class="norm-sub">
+          <h3 class="cv-title">Surface & heat treatment</h3>
+          <ul class="norm-list">
+            <li><span class="norm-code">ISO 21920-1</span><span class="norm-name">Indication of surface texture (successor to ISO 1302)</span></li>
+            <li><span class="norm-code">ISO 15787</span><span class="norm-name">Heat-treated ferrous parts: indication on drawings</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="section-label">Projects</p>
+        <h2>Selected projects</h2>
+      </div>
+      <div class="grid-2 even" data-stagger>
+        <a class="card" href="powertrak.html" data-reveal>
+          <div class="thumb">
+            <img src="../img/powertrak-cover.jpg" alt="Keencut PowerTrak 160" loading="lazy">
+          </div>
+          <div class="body">
+            <div class="meta">Keencut · machine development</div>
+            <h3>PowerTrak</h3>
+            <p>A cutter for PVC boards and ACM panels. Designing the body bracket and choosing its thickness with FEA in Fusion.</p>
+            <span class="more">View project <span class="arrow">→</span></span>
+          </div>
+        </a>
+
+        <a class="card" href="fixtures.html" data-reveal>
+          <div class="thumb">
+            <img src="../img/jig-cover.jpg" alt="Machining fixtures on a CNC mill table" loading="lazy">
+          </div>
+          <div class="body">
+            <div class="meta">Production · CNC</div>
+            <h3>Batch-production fixture for an end cap</h3>
+            <p>From a vice and one part to 12 parts per cycle on zero-point clamping, with a pin gauge for inspection.</p>
+            <span class="more">View project <span class="arrow">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box" data-reveal>
+        <p class="section-label">Contact</p>
+        <h2>Let's talk</h2>
+        <p>I'd be happy to tell you more about my projects and walk you through the models.</p>
+        <a class="btn primary" href="mailto:contact@rafalski.dev">contact@rafalski.dev</a>
+        <a class="btn" href="tel:+48501858477">+48 501 858 477</a>
+        <a class="btn" href="https://www.linkedin.com/in/rafalski-dev/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Jakub Rafalski</span>
+    <span>REV. B · engineering.rafalski.dev</span>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+<script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+</script>
+<script type="module" src="../hero3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CNC fixture for batch production — Jakub Rafalski</title>
+  <meta name="description" content="A CNC machining fixture for batch production: from approved prototype to handover, several parts per set-up, less scrap.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-text">rafalski.dev</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="powertrak.html">PowerTrak</a></li>
+        <li><a href="fixtures.html" aria-current="page">CNC Fixtures</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a class="lang" href="../jigi.html" hreflang="pl" lang="pl">PL</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="breadcrumb"><a href="index.html">← Home</a> / Projects / CNC fixtures</p>
+
+  <div class="project-hero hero-in">
+    <span class="tag">Production · CNC</span>
+    <h1>A batch-production fixture for an end cap</h1>
+  </div>
+
+  <div class="figure"><img src="../img/jig-main.jpg" alt="Finished fixtures loaded with parts on a CNC mill table"></div>
+  <figcaption>Fig. 1 — Finished fixtures on a zero-point clamping plate: 12 parts per cycle</figcaption>
+
+  <section data-reveal>
+    <p class="section-label">Problem</p>
+    <h2>The core problem</h2>
+    <div class="grid-2">
+      <div>
+        <p>The End Cap is made in <strong>four operations</strong>. In operations 1 and 2 it is machined from a raw aluminium block and prepared for operations 3 and 4, which this project was about.</p>
+        <p>Operations 3 and 4 were done in a <strong>vice, one part per clamping</strong>. Every cycle meant stopping the machine and changing the part by hand, and whether the part was correctly located against the datum depended on the operator’s experience. A part not pushed fully against the datum or loaded the wrong way round led to machining errors.</p>
+        <p>With a batch of <strong>600 parts</strong>, <strong>50–60 parts</strong> were scrapped, about 8–10%, which meant losses of around <strong>£1,500 per batch</strong>.</p>
+        <p><strong>Requirements for the new fixture:</strong></p>
+        <ul class="plain"><li>unambiguous part location: only one possible position,</li><li>several parts machined in one cycle,</li><li>loading outside the machine, with no downtime for part changes.</li></ul>
+      </div>
+      <div class="spec" data-reveal style="--d:.12s">
+        <div class="spec-head"><span>Project sheet</span><span>REV. C</span></div>
+        <div class="row"><div class="k">Company</div><div class="v">Keencut, United Kingdom</div></div><div class="row"><div class="k">Role</div><div class="v">Design, CAM, manufacture, rollout</div></div><div class="row"><div class="k">Part</div><div class="v">End Cap, operations 3 and 4</div></div><div class="row"><div class="k">Material</div><div class="v">Aluminium 6082, 1" (25.4 mm) plate</div></div><div class="row"><div class="k">Clamping</div><div class="v">GARANT ZeroClamp zero-point system (Hoffmann Group)</div></div><div class="row"><div class="k">Software</div><div class="v">Alibre Design, Autodesk Fusion (CAM)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal>
+    <p class="section-label">Delivery</p>
+    <h2>From part model to finished fixture</h2>
+    <p class="rep-intro">I ran the project on my own, from the 3D model through CAM programs and machining the components to rollout on the shop floor.</p>
+    <ol class="report fx">
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">01</span><h3>The part and where it is used</h3></div>
+        <div class="rep-body"><div class="fig-pair"><figure class="rep-fig"><div class="figure"><img src="../img/fx-machine.jpg" alt="Keencut Evolution E3 (manufacturer photo), End Cap on the left, with the lever" style="object-position:left center"></div><figcaption>Fig. 2 — Keencut Evolution E3 (manufacturer photo), End Cap on the left, with the lever</figcaption></figure><figure class="rep-fig"><div class="figure"><img src="../img/fx-endcap.jpg" alt="3D model of the part in Alibre Design"></div><figcaption>Fig. 3 — 3D model of the part in Alibre Design</figcaption></figure></div><p>The End Cap is the aluminium part that closes the end of the beam on the <strong>Keencut Evolution E3</strong> trimmer, a horizontal manual cutter. From the 3D model of the part I defined the datums and locating faces the part sits on in the fixture.</p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">02</span><h3>Fixture concept and model</h3></div>
+        <div class="rep-body"><div class="rep-split"><figure class="rep-fig"><div class="figure"><img src="../img/fx-jig.jpg" alt="Fixture assembly model on the machine table"></div><figcaption>Fig. 4 — Fixture assembly model on the machine table</figcaption></figure><div class="rep-text"><p>The fixture is a base plate with <strong>six nests</strong>: three for operation 3 and three for operation 4, two parts in each, giving <strong>12 parts per cycle</strong>. Locating pins and the shape of the nest locate the part unambiguously, so it cannot be loaded in the wrong position.</p></div></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">03</span><h3>CAM programs and simulation</h3></div>
+        <div class="rep-body"><div class="fig-pair"><figure class="rep-fig"><div class="figure"><img src="../img/fx-cam-setup.jpg" alt="Machining setup in Fusion with the part highlighted"></div><figcaption>Fig. 5 — Machining setup in Fusion with the part highlighted</figcaption></figure><figure class="rep-fig"><div class="figure"><img src="../img/fx-cam.jpg" alt="Toolpaths in Fusion CAM simulation"></div><figcaption>Fig. 6 — Toolpaths in Fusion CAM simulation</figcaption></figure></div><p>I wrote the toolpaths for operations 3 and 4 in Autodesk Fusion for every part on the plate, so that <strong>one program machines the whole plate</strong>. Before machining I verified them in simulation: tool entries, collisions with the fixture and access to the holes.</p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">04</span><h3>Drawings and manufacture of components</h3></div>
+        <div class="rep-body"><p>I produced manufacturing drawings for all fixture components and a setup instruction for operators. The components were made from <strong>1" (25.4 mm) 6082 aluminium plate</strong>. I programmed and machined them myself on CNC machines.</p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">05</span><h3>Hole-position gauge</h3></div>
+        <div class="rep-body"><div class="rep-split"><figure class="rep-fig"><div class="figure"><img src="../img/fx-gauge.jpg" alt="Pin gauge for checking hole positions"></div><figcaption>Fig. 7 — Pin gauge for checking hole positions</figcaption></figure><div class="rep-text"><p>For quality control I designed a <strong>pin gauge</strong>. The pins go into the part’s holes and show straight away whether their positions are within tolerance, without measuring every part.</p></div></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">06</span><h3>Rollout: zero-point clamping</h3></div>
+        <div class="rep-body"><p>I mounted the fixture on a <strong>GARANT ZeroClamp</strong> zero-point plate (Hoffmann Group). The clamping pins under the plate are locked by springs and released with compressed air, so the plate returns to the same position every time with no re-datuming. <strong>Two identical plate sets</strong> let one be loaded outside the machine while the other is being machined.</p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">07</span><h3>Conclusions</h3></div>
+        <div class="rep-body"><ul class="conclusions"><li><strong>Less scrap</strong>The nest design makes it impossible to load the part in the wrong position, so repeatability no longer depends on the operator’s experience. On the next order <strong>about 10 parts were scrapped instead of 50–60</strong>, mostly while machining the first parts, during process setup. That is an estimated saving of about £1,200 per batch.</li><li><strong>Higher throughput</strong>12 parts per cycle instead of one, with the next set loaded outside the machine. The machine runs without stopping for part changes, which shortens the total machining time for a batch.</li><li><strong>Shorter changeover</strong>The zero-point system locates the plate repeatably, so changing it needs no re-datuming.</li><li><strong>Fast quality check</strong>The pin gauge checks hole positions in seconds, without measuring every part.</li></ul><div class="stat-row" data-stagger><div class="stat" data-reveal><div class="n">12</div><div class="l">parts per cycle instead of 1</div></div><div class="stat" data-reveal><div class="n">≈ 10</div><div class="l">scrapped parts per batch instead of 50–60</div></div><div class="stat" data-reveal><div class="n">2</div><div class="l">plate sets: one machining, one loading</div></div></div></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="pager"><a class="btn" href="powertrak.html">← Previous: PowerTrak</a><a class="btn" href="index.html#contact">Contact <span class="arrow">→</span></a></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Jakub Rafalski</span>
+    <span>REV. B · engineering.rafalski.dev</span>
+  </div>
+</footer>
+
+
+<script src="../script.js"></script>
+</body>
+</html>

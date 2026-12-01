@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PowerTrak — Jakub Rafalski</title>
+  <meta name="description" content="Keencut PowerTrak: design of the body bracket and its verification with FEA in Autodesk Fusion.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-text">rafalski.dev</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="powertrak.html" aria-current="page">PowerTrak</a></li>
+        <li><a href="fixtures.html">CNC Fixtures</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a class="lang" href="../powertrak.html" hreflang="pl" lang="pl">PL</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="breadcrumb"><a href="index.html">← Home</a> / Projects / PowerTrak</p>
+
+  <div class="project-hero hero-in">
+    <span class="tag">Keencut · machine development</span>
+    <h1>PowerTrak: a board and panel cutter</h1>
+  </div>
+
+  <div class="figure">
+    <img src="../img/powertrak-main.jpg" alt="Keencut PowerTrak 160">
+  </div>
+  <figcaption>Fig. 1 — Keencut PowerTrak 160 (manufacturer photo)</figcaption>
+
+  <section data-reveal>
+    <p class="section-label">Context</p>
+    <h2>The product</h2>
+    <div class="grid-2">
+      <div>
+        <p>
+          <strong>PowerTrak</strong> is a horizontal cutter for PVC boards and ACM composite panels,
+          producing a clean edge in a single cut.
+        </p>
+        <p>
+          Cutting through an ACM panel requires a force of around <strong>45 kg</strong>, which is too high a load
+          for an operator working by hand over a full shift. For this reason the machine is fitted with a
+          <strong>pneumatic cylinder</strong>, supplied with compressed air from a compressor, which performs
+          the cut instead of the operator.
+        </p>
+      </div>
+      <div class="spec" data-reveal style="--d:.12s">
+        <div class="spec-head"><span>Project sheet</span><span>REV. B</span></div>
+        <div class="row"><div class="k">Company</div><div class="v">Keencut, United Kingdom</div></div>
+        <div class="row"><div class="k">Role</div><div class="v">Design Engineer</div></div>
+        <div class="row"><div class="k">Team</div><div class="v">5 people</div></div>
+        <div class="row"><div class="k">Software</div><div class="v">Alibre Design, Autodesk Inventor, Autodesk Fusion, PrusaSlicer</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal>
+    <p class="section-label">My scope</p>
+    <h2>My responsibilities on the project</h2>
+    <ul class="scope">
+      <li><strong>Requirements</strong>Meetings with management and the sales team, gathering customer feedback and defining the machine requirements.</li>
+      <li><strong>Concept and 3D model</strong>Designing parts in CAD and choosing solutions and manufacturing methods.</li>
+      <li><strong>Prototypes</strong>3D prints (Bambu Lab) for quick concept checks and design approval.</li>
+      <li><strong>Production preparation</strong>CAM programs in Autodesk Fusion and machining parts on CNC (Fanuc) for one-off production.</li>
+      <li><strong>Testing and changes</strong>Taking part in machine testing and making design changes.</li>
+    </ul>
+    <p class="scope-note">Below I describe in detail one of the parts I designed on this project: <strong>the bracket connecting the machine body to the stand</strong>, together with the FEA used to choose its thickness.</p>
+  </section>
+
+  <section data-reveal>
+    <p class="section-label">Problem</p>
+    <h2>The core problem</h2>
+    <div class="figure"><img src="../img/pt-bracket.jpg" alt="PowerTrak with the body bracket highlighted"></div>
+    <figcaption>Fig. 2 — The bracket connecting the machine body to the stand: the part I worked on</figcaption>
+    <p>
+      The PowerTrak has two main parts: a <strong>stand on castors</strong>, which lets the machine be moved
+      around the shop, and the <strong>machine body</strong>, the whole upper section with the cutting beam,
+      weighing around <strong>60 kg</strong>.
+    </p>
+    <p>
+      The core problem was <strong>connecting these two parts</strong>. The whole body rests on just
+      two legs of the stand, so it needed a bracket that would carry its weight securely while
+      still being easy to assemble. Because the bracket was to be made in larger quantities, the task was to make it <strong>as thin as possible</strong> to keep material and machining costs down. I designed it in Fusion from <strong>8 mm</strong> aluminium plate
+      and verified the thickness with the FEA described below.
+    </p>
+  </section>
+
+  <section data-reveal>
+    <p class="section-label">FEA report</p>
+    <h2>Body bracket: strength and stiffness</h2>
+    <p class="rep-intro">Static FEA in Autodesk Fusion. Objective: find the <strong>thinnest plate</strong> that safely carries the weight of the body and is stiff enough when the machine is pushed sideways, because every millimetre of thickness adds material and machining cost in series production.</p>
+    <ol class="report">
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">01</span><h3>Inputs</h3></div>
+        <div class="rep-body"><div class="rep-split"><div class="rep-text"><p>3D model of the bracket in Fusion, <strong>Static Stress</strong> study (linear elastic). Material: aluminium 6082-T6. The calculation used Aluminum 6061 from the Fusion library, which has very similar properties. A <strong>6 mm</strong> variant was also run for comparison.</p><p><strong>Assumption:</strong> linear elastic analysis following Hooke’s law (σ = E·ε), with no yielding. The assumption holds as long as peak stresses stay below the yield strength. The results confirm it: max 38 MPa against ≈ 250 MPa.</p></div><div class="spec"><div class="spec-head"><span>Inputs</span><span>FEA</span></div><div class="row"><div class="k">Software</div><div class="v">Autodesk Fusion, Static Stress</div></div><div class="row"><div class="k">Thickness</div><div class="v">8 mm (comparison: 6 mm)</div></div><div class="row"><div class="k">E</div><div class="v">≈ 69 GPa</div></div><div class="row"><div class="k">Yield</div><div class="v">≈ 250–275 MPa</div></div><div class="row"><div class="k">Criterion</div><div class="v">equivalent stress</div></div><div class="row"><div class="k">Range</div><div class="v">linear elastic (σ &lt; yield)</div></div></div></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">02</span><h3>Model and boundary conditions</h3></div>
+        <div class="rep-body"><div class="rep-split"><figure class="rep-fig"><div class="figure"><img src="../img/fea-model.jpg" alt="3D model of the bracket, 8 mm plate"></div><figcaption>Fig. 3 — 3D model of the bracket, 8 mm plate</figcaption></figure><ul class="plain"><li><strong>Fixed:</strong> the 2 large holes that bolt the bracket to the stand leg.</li><li><strong>Loads:</strong> 4 bolt holes: 2 in the U arms (machine profile) and 2 in the middle (plate under the machine).</li></ul></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">03</span><h3>Load cases</h3></div>
+        <div class="rep-body"><div class="tbl"><div class="tr th"><div>Load</div><div>Per bracket</div></div><div class="tr"><div>Body weight 60 kg / 2 brackets</div><div>≈ 300 N</div></div><div class="tr"><div>× 2 dynamic factor (castors, bumps)</div><div>≈ 600 N</div></div><div class="tr"><div>+ a person leaning on one side (60 kg)</div><div>≈ 600 N</div></div><div class="tr strong"><div><b>Downward load</b>: total, in the plane of the plate</div><div>1200 N</div></div><div class="tr strong"><div><b>Sideways push</b> (≈ 30 kg), normal to the plate</div><div>300 N</div></div></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">04</span><h3>Results: 1200 N acting downward, 8 mm plate</h3></div>
+        <div class="rep-body"><div class="fig-pair"><figure class="rep-fig"><div class="figure"><img src="../img/fea-lc1-stress.jpg" alt="Equivalent stress: max 3.33 MPa"></div><figcaption>Fig. 4 — Equivalent stress: max 3.33 MPa</figcaption></figure><figure class="rep-fig"><div class="figure"><img src="../img/fea-lc1-disp.jpg" alt="Displacement: max 0.0057 mm"></div><figcaption>Fig. 5 — Displacement: max 0.0057 mm</figcaption></figure></div><p>The highest stresses are at the leg mounting holes, where the whole load is collected, and along the edges of the U arms. The bracket is supported only on its centre line, so the sides of the plate droop slightly and the largest displacement is at the ends of the arms. <strong>Safety factor: 82.6</strong>.</p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">05</span><h3>Results: 300 N sideways push, 8 mm plate</h3></div>
+        <div class="rep-body"><div class="fig-pair"><figure class="rep-fig"><div class="figure"><img src="../img/fea-lc2-stress-8.jpg" alt="Equivalent stress: max 21.1 MPa (local peak at the fixed hole)"></div><figcaption>Fig. 6 — Equivalent stress: max 21.1 MPa (local peak at the fixed hole)</figcaption></figure><figure class="rep-fig"><div class="figure"><img src="../img/fea-lc2-disp-8.jpg" alt="Displacement: max 0.49 mm at the arm tips"></div><figcaption>Fig. 7 — Displacement: max 0.49 mm at the arm tips</figcaption></figure></div><p>With a force 4 times smaller than the downward load, the stresses are more than 6 times higher. A sideways push bends the plate "flat", and in that direction stiffness depends on the cube of the thickness (t³). The roots of the U arms are the most loaded, which is why the inner corners have an R10 radius. <strong>This load case decides the thickness.</strong></p></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">06</span><h3>Thickness comparison: 6 mm vs 8 mm (sideways push)</h3></div>
+        <div class="rep-body"><div class="fig-pair"><figure class="rep-fig"><div class="figure"><img src="../img/fea-lc2-stress-6.jpg" alt="6 mm: equivalent stress max 38.0 MPa"></div><figcaption>Fig. 8 — 6 mm: equivalent stress max 38.0 MPa</figcaption></figure><figure class="rep-fig"><div class="figure"><img src="../img/fea-lc2-disp-6.jpg" alt="6 mm: displacement max 1.13 mm"></div><figcaption>Fig. 9 — 6 mm: displacement max 1.13 mm</figcaption></figure></div><div class="tbl wide"><div class="tr th"><div>Result</div><div>6 mm</div><div>8 mm (built)</div></div><div class="tr"><div>Downward load: safety factor</div><div>68.9</div><div>82.6</div></div><div class="tr"><div>Sideways push: max stress</div><div>38.0 MPa</div><div>21.1 MPa</div></div><div class="tr"><div>Sideways push: safety factor</div><div>7.2</div><div>13.0</div></div><div class="tr strong"><div>Sideways push: arm tip deflection</div><div>1.13 mm</div><div>0.49 mm</div></div><div class="tr"><div>Plate mass</div><div>≈ 1.05 kg</div><div>≈ 1.40 kg</div></div></div></div>
+      </li>
+      <li class="rep-step" data-reveal>
+        <div class="rep-head"><span class="rep-num">07</span><h3>Conclusions</h3></div>
+        <div class="rep-body"><ul class="conclusions"><li><strong>Strength requirement met</strong>Equivalent stresses, meaning all the stresses acting at a point combined into one value, peak at 3.3 MPa under the downward load and 21.1 MPa under the sideways push. The yield strength of the aluminium is about 250 MPa, so the safety factor is between 13 and 83. The bracket stays in the elastic range, meaning it returns to its original shape when the load is removed.</li><li><strong>Thickness choice: 8 mm</strong>Of the thicknesses considered, 6, 8 and 10 mm, 8 mm was chosen. At 6 mm the elastic deflection under the sideways push was too large: 1.13 mm, 2.3 times more than at 8 mm. A 10 mm plate would be needlessly thick: about 25% more material (1.75 kg instead of 1.40 kg) and longer machining on every part, with no benefit. 8 mm is the thinnest plate that meets the requirements, and so the cheapest for series production.</li><li><strong>Assumptions on the safe side</strong>In the model the arms are not tied together by the machine profile, and a single bracket takes the whole sideways push. In reality the profile stiffens the arms and the load is shared by two brackets, so real deflections are smaller than calculated.</li></ul></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="pager"><a class="btn" href="index.html#projects">← All projects</a><a class="btn primary" href="fixtures.html">Next: CNC fixtures <span class="arrow">→</span></a></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Jakub Rafalski</span>
+    <span>REV. B · engineering.rafalski.dev</span>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
